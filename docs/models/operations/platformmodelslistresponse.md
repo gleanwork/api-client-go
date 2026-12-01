@@ -1,0 +1,9 @@
+# PlatformModelsListResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                              | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `PlatformModelsListResponse`                                                                    | [*components.PlatformModelsListResponse](../../models/components/platformmodelslistresponse.md) | :heavy_minus_sign:                                                                              | Models configured for the caller.                                                               |

@@ -257,6 +257,10 @@ For more information on obtaining the appropriate token type, please contact you
 * [RespondToRun](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 * [CreateRunStream](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
 
+### [Anonymousauthtokens](docs/sdks/anonymousauthtokens/README.md)
+
+* [Create](docs/sdks/anonymousauthtokens/README.md#create) - Create an anonymous auth token
+
 ### [Chat](docs/sdks/chat/README.md)
 
 * [Create](docs/sdks/chat/README.md#create) - Create a chat response
@@ -312,6 +316,7 @@ For more information on obtaining the appropriate token type, please contact you
 * [RetrieveFiles](docs/sdks/clientchat/README.md#retrievefiles) - Get files uploaded by a user for Chat
 * [DeleteFiles](docs/sdks/clientchat/README.md#deletefiles) - Delete files uploaded by a user for chat
 * [RetrieveFile](docs/sdks/clientchat/README.md#retrievefile) - Download a chat file
+* [RetrieveImage](docs/sdks/clientchat/README.md#retrieveimage) - Download a document image
 * [CreateStream](docs/sdks/clientchat/README.md#createstream) - Chat
 
 ### [Client.Collections](docs/sdks/collections/README.md)
@@ -502,6 +507,10 @@ For more information on obtaining the appropriate token type, please contact you
 
 * [BulkIndex](docs/sdks/indexingshortcuts/README.md#bulkindex) - Bulk index external shortcuts
 * [Upload](docs/sdks/indexingshortcuts/README.md#upload) - Upload shortcuts
+
+### [Models](docs/sdks/models/README.md)
+
+* [List](docs/sdks/models/README.md#list) - List models
 
 ### [Search](docs/sdks/search/README.md)
 

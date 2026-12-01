@@ -1129,3 +1129,13 @@ Based on:
 - [go v0.18.1] .
 ### Releases
 - [Go v0.18.1] https://github.com/gleanwork/api-client-go/releases/tag/v0.18.1 - .
+
+## 2026-12-01 00:45:10
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.18.2] .
+### Releases
+- [Go v0.18.2] https://github.com/gleanwork/api-client-go/releases/tag/v0.18.2 - .

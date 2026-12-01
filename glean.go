@@ -64,18 +64,20 @@ func Pointer[T any](v T) *T { return &v }
 //
 // These API clients provide type-safe, idiomatic interfaces for working with Glean IndexingAPIs in your language of choice.
 type Glean struct {
-	SDKVersion  string
-	Agents      *Agents
-	Chat        *Chat
-	Skills      *Skills
-	Search      *Search
-	Admin       *Admin
-	Departments *Departments
-	Users       *Users
-	Documents   *Documents
-	Triggers    *Triggers
-	Client      *Client
-	Indexing    *Indexing
+	SDKVersion          string
+	Agents              *Agents
+	Chat                *Chat
+	Models              *Models
+	Skills              *Skills
+	Search              *Search
+	Admin               *Admin
+	Departments         *Departments
+	Anonymousauthtokens *Anonymousauthtokens
+	Users               *Users
+	Documents           *Documents
+	Triggers            *Triggers
+	Client              *Client
+	Indexing            *Indexing
 
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
@@ -165,10 +167,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Glean {
 	sdk := &Glean{
-		SDKVersion: "0.18.1",
+		SDKVersion: "0.18.2",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.18.1 2.969.4 0.9.0 github.com/gleanwork/api-client-go",
-			SDKVersion:        "0.18.1",
+			UserAgent:         "speakeasy-sdk/go 0.18.2 2.969.4 0.9.0 github.com/gleanwork/api-client-go",
+			SDKVersion:        "0.18.2",
 			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "0.9.0",
 			ServerList:        ServerList,
@@ -205,10 +207,12 @@ func New(opts ...SDKOption) *Glean {
 
 	sdk.Agents = newAgents(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Chat = newChat(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Models = newModels(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Skills = newSkills(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Search = newSearch(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Admin = newAdmin(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Departments = newDepartments(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Anonymousauthtokens = newAnonymousauthtokens(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Users = newUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Documents = newDocuments(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Triggers = newTriggers(sdk, sdk.sdkConfiguration, sdk.hooks)
