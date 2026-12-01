@@ -14,6 +14,7 @@
 * [RetrieveFiles](#retrievefiles) - Get files uploaded by a user for Chat
 * [DeleteFiles](#deletefiles) - Delete files uploaded by a user for chat
 * [RetrieveFile](#retrievefile) - Download a chat file
+* [RetrieveImage](#retrieveimage) - Download a document image
 * [CreateStream](#createstream) - Chat
 
 ## Create
@@ -53184,6 +53185,59 @@ func main() {
 ### Response
 
 **[*operations.GetChatFileResponse](../../models/operations/getchatfileresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## RetrieveImage
+
+Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getImage" method="get" path="/rest/api/v1/images" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	apiclientgo "github.com/gleanwork/api-client-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := apiclientgo.New(
+        apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
+    )
+
+    res, err := s.Client.Chat.RetrieveImage(ctx, "<key>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ResponseStream != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `key`                                                    | `string`                                                 | :heavy_check_mark:                                       | Image key from the image URL in a chat response.         |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.GetImageResponse](../../models/operations/getimageresponse.md), error**
 
 ### Errors
 

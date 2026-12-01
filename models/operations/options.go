@@ -26,6 +26,7 @@ const (
 	AcceptHeaderEnumTextEventStream            AcceptHeaderEnum = "text/event-stream"
 	AcceptHeaderEnumApplicationOctetStream     AcceptHeaderEnum = "application/octet-stream"
 	AcceptHeaderEnumWildcardRootWildcard       AcceptHeaderEnum = "*/*"
+	AcceptHeaderEnumImageWildcard              AcceptHeaderEnum = "image/*"
 	AcceptHeaderEnumTextPlain                  AcceptHeaderEnum = "text/plain"
 	AcceptHeaderEnumImageJpeg                  AcceptHeaderEnum = "image/jpeg"
 	AcceptHeaderEnumImagePng                   AcceptHeaderEnum = "image/png"
