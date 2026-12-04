@@ -28,7 +28,7 @@ func (p *PlatformAgentsUpdateRequest) GetPlatformAgentUpdateRequest() components
 
 type PlatformAgentsUpdateResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// Agent updated and published.
+	// Agent updated.
 	PlatformAgentGetResponse *components.PlatformAgentGetResponse
 }
 

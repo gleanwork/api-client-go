@@ -44,6 +44,9 @@ type PlatformAgent struct {
 	Subagents []PlatformSubagent `json:"subagents,omitempty"`
 	// How the agent is invoked. Applies to top-level agents only.
 	Trigger *PlatformAgentTrigger `json:"trigger,omitempty"`
+	// Whether the agent is an unpublished draft that has never been published. Omitted for a published agent.
+	//
+	IsDraft *bool `json:"is_draft,omitempty"`
 	// A lightweight reference to a person, used where a payload merely points at someone.
 	CreatedBy *PlatformPersonReference `json:"created_by,omitempty"`
 	// A lightweight reference to a person, used where a payload merely points at someone.
@@ -175,6 +178,13 @@ func (p *PlatformAgent) GetTrigger() *PlatformAgentTrigger {
 		return nil
 	}
 	return p.Trigger
+}
+
+func (p *PlatformAgent) GetIsDraft() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.IsDraft
 }
 
 func (p *PlatformAgent) GetCreatedBy() *PlatformPersonReference {
