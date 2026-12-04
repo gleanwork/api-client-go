@@ -251,10 +251,15 @@ For more information on obtaining the appropriate token type, please contact you
 * [Update](docs/sdks/agents/README.md#update) - Update agent
 * [Delete](docs/sdks/agents/README.md#delete) - Delete agent
 * [GetSchemas](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+* [ListRuns](docs/sdks/agents/README.md#listruns) - List agent runs
 * [CreateRun](docs/sdks/agents/README.md#createrun) - Create agent run
 * [GetRun](docs/sdks/agents/README.md#getrun) - Get agent run
 * [CancelRun](docs/sdks/agents/README.md#cancelrun) - Cancel an agent run
 * [RespondToRun](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
+* [ListVersions](docs/sdks/agents/README.md#listversions) - List agent versions
+* [CreateVersion](docs/sdks/agents/README.md#createversion) - Create agent version
+* [GetVersion](docs/sdks/agents/README.md#getversion) - Get agent version
+* [DeleteVersion](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 * [CreateRunStream](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
 
 ### [Anonymousauthtokens](docs/sdks/anonymousauthtokens/README.md)

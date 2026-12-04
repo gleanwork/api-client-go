@@ -29,6 +29,7 @@ value := components.ManualFeedbackInfoSourceAutocomplete
 | `ManualFeedbackInfoSourceGeneratedQAndA`     | GENERATED_Q_AND_A                            |
 | `ManualFeedbackInfoSourceInlineMenu`         | INLINE_MENU                                  |
 | `ManualFeedbackInfoSourceNativeResult`       | NATIVE_RESULT                                |
+| `ManualFeedbackInfoSourceNeedToKnow`         | NEED_TO_KNOW                                 |
 | `ManualFeedbackInfoSourcePrism`              | PRISM                                        |
 | `ManualFeedbackInfoSourceQAndA`              | Q_AND_A                                      |
 | `ManualFeedbackInfoSourceRelatedQuestions`   | RELATED_QUESTIONS                            |

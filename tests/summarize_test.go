@@ -27,13 +27,13 @@ func TestSummarize_Summarize(t *testing.T) {
 		DocumentSpecs: []components.DocumentSpecUnion{
 			components.CreateDocumentSpecUnionDocumentSpec4(
 				components.DocumentSpec4{
-					UgcType: components.DocumentSpecUgcType2Chats,
+					UgcType: components.DocumentSpecUgcType2Artifacts,
 					UgcID:   "<id>",
 				},
 			),
-			components.CreateDocumentSpecUnionDocumentSpec1(
-				components.DocumentSpec1{
-					URL: "https://heavy-castanet.name",
+			components.CreateDocumentSpecUnionDocumentSpec2(
+				components.DocumentSpec2{
+					ID: "<id>",
 				},
 			),
 		},

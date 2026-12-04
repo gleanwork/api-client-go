@@ -2,9 +2,29 @@
 
 package components
 
+import (
+	"github.com/gleanwork/api-client-go/internal/utils"
+)
+
 type PlatformAgentsSearchRequest struct {
 	// Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied.
 	Name *string `json:"name,omitempty"`
+	// Maximum number of agents to return. Defaults to 100. Maximum is 100.
+	PageSize *int64 `default:"100" json:"page_size"`
+	// Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+	//
+	Cursor *string `json:"cursor,omitempty"`
+}
+
+func (p PlatformAgentsSearchRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlatformAgentsSearchRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (p *PlatformAgentsSearchRequest) GetName() *string {
@@ -12,4 +32,18 @@ func (p *PlatformAgentsSearchRequest) GetName() *string {
 		return nil
 	}
 	return p.Name
+}
+
+func (p *PlatformAgentsSearchRequest) GetPageSize() *int64 {
+	if p == nil {
+		return nil
+	}
+	return p.PageSize
+}
+
+func (p *PlatformAgentsSearchRequest) GetCursor() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Cursor
 }

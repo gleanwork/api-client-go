@@ -3,8 +3,12 @@
 package components
 
 type PlatformAgentsSearchResponse struct {
-	// Agents matching the search request.
+	// Agents on this page that match the search request.
 	Agents []PlatformAgent `json:"agents"`
+	// Whether more matching agents are available after this page.
+	HasMore bool `json:"has_more"`
+	// Opaque cursor for the next page; null or absent when has_more is false.
+	NextCursor *string `json:"next_cursor,omitempty"`
 	// Platform-generated request ID for support correlation.
 	RequestID string `json:"request_id"`
 }
@@ -14,6 +18,20 @@ func (p *PlatformAgentsSearchResponse) GetAgents() []PlatformAgent {
 		return []PlatformAgent{}
 	}
 	return p.Agents
+}
+
+func (p *PlatformAgentsSearchResponse) GetHasMore() bool {
+	if p == nil {
+		return false
+	}
+	return p.HasMore
+}
+
+func (p *PlatformAgentsSearchResponse) GetNextCursor() *string {
+	if p == nil {
+		return nil
+	}
+	return p.NextCursor
 }
 
 func (p *PlatformAgentsSearchResponse) GetRequestID() string {

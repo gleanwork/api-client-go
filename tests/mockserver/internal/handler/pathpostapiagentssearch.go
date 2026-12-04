@@ -52,6 +52,7 @@ func testPlatformAgentsSearchPlatformAgentsSearch0(w http.ResponseWriter, req *h
 	}
 	var respBody *components.PlatformAgentsSearchResponse = &components.PlatformAgentsSearchResponse{
 		Agents:    []components.PlatformAgent{},
+		HasMore:   true,
 		RequestID: "<id>",
 	}
 	respBodyBytes, err := utils.MarshalJSON(respBody, "", true)
