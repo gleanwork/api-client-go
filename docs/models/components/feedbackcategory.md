@@ -30,4 +30,5 @@ value := components.FeedbackCategoryAnnouncement
 | `FeedbackCategorySummary`      | SUMMARY                        |
 | `FeedbackCategoryGeneral`      | GENERAL                        |
 | `FeedbackCategoryPrism`        | PRISM                          |
+| `FeedbackCategoryGerald`       | GERALD                         |
 | `FeedbackCategoryPrompts`      | PROMPTS                        |

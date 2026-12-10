@@ -40,6 +40,10 @@ const (
 	PlatformTriggerEventReasonCommentAdded PlatformTriggerEventReason = "COMMENT_ADDED"
 	// PlatformTriggerEventReasonCommentResolved A comment thread on the item was resolved.
 	PlatformTriggerEventReasonCommentResolved PlatformTriggerEventReason = "COMMENT_RESOLVED"
+	// PlatformTriggerEventReasonCalendarGuestAdded A guest was added to the calendar event.
+	PlatformTriggerEventReasonCalendarGuestAdded PlatformTriggerEventReason = "CALENDAR_GUEST_ADDED"
+	// PlatformTriggerEventReasonCalendarGuestRemoved A guest was removed from the calendar event.
+	PlatformTriggerEventReasonCalendarGuestRemoved PlatformTriggerEventReason = "CALENDAR_GUEST_REMOVED"
 )
 
 func (e PlatformTriggerEventReason) ToPointer() *PlatformTriggerEventReason {
@@ -66,6 +70,8 @@ func PlatformTriggerEventReasonValues() []PlatformTriggerEventReason {
 		PlatformTriggerEventReasonClosed,
 		PlatformTriggerEventReasonCommentAdded,
 		PlatformTriggerEventReasonCommentResolved,
+		PlatformTriggerEventReasonCalendarGuestAdded,
+		PlatformTriggerEventReasonCalendarGuestRemoved,
 	}
 }
 
@@ -73,7 +79,7 @@ func PlatformTriggerEventReasonValues() []PlatformTriggerEventReason {
 func (e *PlatformTriggerEventReason) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "CREATED", "UPDATED", "DELETED", "MEETS_CONDITION", "ASSIGNED", "UNASSIGNED", "LABELED", "UNLABELED", "REVIEW_REQUESTED", "REVIEW_REQUEST_REMOVED", "READY_FOR_REVIEW", "CONVERTED_TO_DRAFT", "WEBHOOK_UPDATED", "WEBHOOK_CREATED", "CLOSED", "COMMENT_ADDED", "COMMENT_RESOLVED":
+		case "CREATED", "UPDATED", "DELETED", "MEETS_CONDITION", "ASSIGNED", "UNASSIGNED", "LABELED", "UNLABELED", "REVIEW_REQUESTED", "REVIEW_REQUEST_REMOVED", "READY_FOR_REVIEW", "CONVERTED_TO_DRAFT", "WEBHOOK_UPDATED", "WEBHOOK_CREATED", "CLOSED", "COMMENT_ADDED", "COMMENT_RESOLVED", "CALENDAR_GUEST_ADDED", "CALENDAR_GUEST_REMOVED":
 			return true
 		}
 	}

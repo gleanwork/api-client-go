@@ -49,10 +49,11 @@ func (e *PlatformAgentsCreateRunExecutionMode) UnmarshalJSON(data []byte) error 
 type PlatformAgentsCreateRunRequestBody struct {
 	// Input fields for an input-form triggered agent.
 	Input map[string]any `json:"input,omitempty"`
-	// Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+	// Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 	//
 	Messages []components.PlatformMessageInput `json:"messages,omitempty"`
-	// Metadata to pass to the agent.
+	// Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+	//
 	Metadata map[string]any `json:"metadata,omitempty"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	stream_ *bool `const:"false" json:"stream"`

@@ -36,78 +36,6 @@ func (e *Author) IsExact() bool {
 	return false
 }
 
-// MessageType - Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
-type MessageType string
-
-const (
-	// MessageTypeUpdate An intermediate state message for progress updates.
-	MessageTypeUpdate MessageType = "UPDATE"
-	// MessageTypeContent A user query or response message.
-	MessageTypeContent MessageType = "CONTENT"
-	// MessageTypeContext A message providing context in addition to the user query.
-	MessageTypeContext MessageType = "CONTEXT"
-	// MessageTypeControl Control signal for message streaming.
-	MessageTypeControl MessageType = "CONTROL"
-	// MessageTypeControlStart Control signal indicating the start of a message stream.
-	MessageTypeControlStart MessageType = "CONTROL_START"
-	// MessageTypeControlFinish Control signal indicating the end of a message stream.
-	MessageTypeControlFinish MessageType = "CONTROL_FINISH"
-	// MessageTypeControlCancel Control signal indicating the message stream was cancelled.
-	MessageTypeControlCancel MessageType = "CONTROL_CANCEL"
-	// MessageTypeControlRetry Indicates the message streaming needed to be retried.
-	MessageTypeControlRetry MessageType = "CONTROL_RETRY"
-	// MessageTypeControlUnknown Fallback control signal for unrecognized control types.
-	MessageTypeControlUnknown MessageType = "CONTROL_UNKNOWN"
-	// MessageTypeDebug A debug message. Strictly used internally.
-	MessageTypeDebug MessageType = "DEBUG"
-	// MessageTypeDebugExternal A debug message to be used while debugging Action creation.
-	MessageTypeDebugExternal MessageType = "DEBUG_EXTERNAL"
-	// MessageTypeError A message that describes an error while processing the request.
-	MessageTypeError MessageType = "ERROR"
-	// MessageTypeHeading A heading message used to distinguish different sections of the holistic response.
-	MessageTypeHeading MessageType = "HEADING"
-	// MessageTypeWarning A warning message to be shown to the user.
-	MessageTypeWarning MessageType = "WARNING"
-	// MessageTypeServerTool A message used to for server-side tool auth/use, for request and response.
-	MessageTypeServerTool MessageType = "SERVER_TOOL"
-)
-
-func (e MessageType) ToPointer() *MessageType {
-	return &e
-}
-
-// MessageTypeValues returns every known MessageType value in schema order.
-func MessageTypeValues() []MessageType {
-	return []MessageType{
-		MessageTypeUpdate,
-		MessageTypeContent,
-		MessageTypeContext,
-		MessageTypeControl,
-		MessageTypeControlStart,
-		MessageTypeControlFinish,
-		MessageTypeControlCancel,
-		MessageTypeControlRetry,
-		MessageTypeControlUnknown,
-		MessageTypeDebug,
-		MessageTypeDebugExternal,
-		MessageTypeError,
-		MessageTypeHeading,
-		MessageTypeWarning,
-		MessageTypeServerTool,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *MessageType) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "UPDATE", "CONTENT", "CONTEXT", "CONTROL", "CONTROL_START", "CONTROL_FINISH", "CONTROL_CANCEL", "CONTROL_RETRY", "CONTROL_UNKNOWN", "DEBUG", "DEBUG_EXTERNAL", "ERROR", "HEADING", "WARNING", "SERVER_TOOL":
-			return true
-		}
-	}
-	return false
-}
-
 // ChatMessage - A message that is rendered as one coherent unit with one given sender.
 type ChatMessage struct {
 	// Describes the agent that executes the request.
@@ -127,7 +55,7 @@ type ChatMessage struct {
 	MessageID *string `json:"messageId,omitempty"`
 	// Opaque tracking token generated server-side.
 	MessageTrackingToken *string `json:"messageTrackingToken,omitempty"`
-	// Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+	// Semantic type of a chat message.
 	MessageType *MessageType `default:"CONTENT" json:"messageType"`
 	// Signals there are additional response fragments incoming.
 	//

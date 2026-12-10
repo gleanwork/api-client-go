@@ -25,15 +25,14 @@ func TestSummarize_Summarize(t *testing.T) {
 
 	res, err := s.Client.Documents.Summarize(ctx, components.SummarizeRequest{
 		DocumentSpecs: []components.DocumentSpecUnion{
-			components.CreateDocumentSpecUnionDocumentSpec4(
-				components.DocumentSpec4{
-					UgcType: components.DocumentSpecUgcType2Chats,
-					UgcID:   "<id>",
+			components.CreateDocumentSpecUnionDocumentSpec1(
+				components.DocumentSpec1{
+					URL: "https://crafty-gloom.org",
 				},
 			),
 			components.CreateDocumentSpecUnionDocumentSpec1(
 				components.DocumentSpec1{
-					URL: "https://heavy-castanet.name",
+					URL: "https://crafty-gloom.org",
 				},
 			),
 		},

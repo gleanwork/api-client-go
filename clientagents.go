@@ -18,6 +18,8 @@ import (
 )
 
 type ClientAgents struct {
+	Guardrails *Guardrails
+
 	rootSDK          *Glean
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
@@ -28,6 +30,7 @@ func newClientAgents(rootSDK *Glean, sdkConfig config.SDKConfiguration, hooks *h
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
+		Guardrails:       newGuardrails(rootSDK, sdkConfig, hooks),
 	}
 }
 

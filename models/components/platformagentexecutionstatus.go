@@ -2,12 +2,13 @@
 
 package components
 
-// PlatformAgentExecutionStatus - Status of the agent run.
+// PlatformAgentExecutionStatus - Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
 type PlatformAgentExecutionStatus string
 
 const (
-	PlatformAgentExecutionStatusError   PlatformAgentExecutionStatus = "error"
-	PlatformAgentExecutionStatusSuccess PlatformAgentExecutionStatus = "success"
+	PlatformAgentExecutionStatusError         PlatformAgentExecutionStatus = "error"
+	PlatformAgentExecutionStatusSuccess       PlatformAgentExecutionStatus = "success"
+	PlatformAgentExecutionStatusRequiresInput PlatformAgentExecutionStatus = "requires_input"
 )
 
 func (e PlatformAgentExecutionStatus) ToPointer() *PlatformAgentExecutionStatus {
@@ -19,6 +20,7 @@ func PlatformAgentExecutionStatusValues() []PlatformAgentExecutionStatus {
 	return []PlatformAgentExecutionStatus{
 		PlatformAgentExecutionStatusError,
 		PlatformAgentExecutionStatusSuccess,
+		PlatformAgentExecutionStatusRequiresInput,
 	}
 }
 
@@ -26,7 +28,7 @@ func PlatformAgentExecutionStatusValues() []PlatformAgentExecutionStatus {
 func (e *PlatformAgentExecutionStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "error", "success":
+		case "error", "success", "requires_input":
 			return true
 		}
 	}

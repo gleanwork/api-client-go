@@ -37,3 +37,5 @@ custom := components.PlatformTriggerEventReason("custom_value")
 | `PlatformTriggerEventReasonClosed`               | CLOSED                                           |
 | `PlatformTriggerEventReasonCommentAdded`         | COMMENT_ADDED                                    |
 | `PlatformTriggerEventReasonCommentResolved`      | COMMENT_RESOLVED                                 |
+| `PlatformTriggerEventReasonCalendarGuestAdded`   | CALENDAR_GUEST_ADDED                             |
+| `PlatformTriggerEventReasonCalendarGuestRemoved` | CALENDAR_GUEST_REMOVED                           |

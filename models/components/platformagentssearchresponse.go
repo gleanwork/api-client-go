@@ -3,10 +3,25 @@
 package components
 
 type PlatformAgentsSearchResponse struct {
-	// Agents matching the search request.
+	// Agents on this page that match the search request, ordered by created_at, oldest first, and then by agent_id. Servers that predate this field send only agents, so read agents when results is absent. Becomes required when agents is removed.
+	Results []PlatformAgent `json:"results,omitempty"`
+	// Deprecated. Use results, which has the same contents.
+	//
+	// Deprecated: Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses..
 	Agents []PlatformAgent `json:"agents"`
+	// Whether more matching agents are available after this page.
+	HasMore bool `json:"has_more"`
+	// Opaque cursor for the next page; null or absent when has_more is false.
+	NextCursor *string `json:"next_cursor,omitempty"`
 	// Platform-generated request ID for support correlation.
 	RequestID string `json:"request_id"`
+}
+
+func (p *PlatformAgentsSearchResponse) GetResults() []PlatformAgent {
+	if p == nil {
+		return nil
+	}
+	return p.Results
 }
 
 func (p *PlatformAgentsSearchResponse) GetAgents() []PlatformAgent {
@@ -14,6 +29,20 @@ func (p *PlatformAgentsSearchResponse) GetAgents() []PlatformAgent {
 		return []PlatformAgent{}
 	}
 	return p.Agents
+}
+
+func (p *PlatformAgentsSearchResponse) GetHasMore() bool {
+	if p == nil {
+		return false
+	}
+	return p.HasMore
+}
+
+func (p *PlatformAgentsSearchResponse) GetNextCursor() *string {
+	if p == nil {
+		return nil
+	}
+	return p.NextCursor
 }
 
 func (p *PlatformAgentsSearchResponse) GetRequestID() string {

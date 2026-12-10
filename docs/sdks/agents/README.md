@@ -10,15 +10,20 @@
 * [Update](#update) - Update agent
 * [Delete](#delete) - Delete agent
 * [GetSchemas](#getschemas) - Get agent schemas
+* [ListRuns](#listruns) - List agent runs
 * [CreateRun](#createrun) - Create agent run
 * [GetRun](#getrun) - Get agent run
 * [CancelRun](#cancelrun) - Cancel an agent run
 * [RespondToRun](#respondtorun) - Respond to agent run approvals
+* [ListVersions](#listversions) - List agent versions
+* [CreateVersion](#createversion) - Create agent version
+* [GetVersion](#getversion) - Get agent version
+* [DeleteVersion](#deleteversion) - Delete agent version
 * [CreateRunStream](#createrunstream) - Create a streaming agent run
 
 ## Create
 
-Create and publish an agent from its complete definition.
+Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
 ### Example Usage
@@ -77,7 +82,7 @@ func main() {
 
 ## Search
 
-Search agents available to the authenticated user by agent name.
+Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
 
 
 ### Example Usage
@@ -148,6 +153,7 @@ import(
 	"context"
 	"os"
 	apiclientgo "github.com/gleanwork/api-client-go"
+	"github.com/gleanwork/api-client-go/models/operations"
 	"log"
 )
 
@@ -158,7 +164,7 @@ func main() {
         apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
     )
 
-    res, err := s.Agents.Get(ctx, "{agent_id}")
+    res, err := s.Agents.Get(ctx, "{agent_id}", operations.StatePublished.ToPointer())
     if err != nil {
         log.Fatal(err)
     }
@@ -170,11 +176,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |                                                          |
-| `agentID`                                                | `string`                                                 | :heavy_check_mark:                                       | ID of the agent to retrieve.                             | {agent_id}                                               |
-| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |                                                          |
+| Parameter                                                                                                                                                                                                                                                                                                | Type                                                                                                                                                                                                                                                                                                     | Required                                                                                                                                                                                                                                                                                                 | Description                                                                                                                                                                                                                                                                                              | Example                                                                                                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                                                                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                       | The context to use for the request.                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                          |
+| `agentID`                                                                                                                                                                                                                                                                                                | `string`                                                                                                                                                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                                                                                                                                                       | ID of the agent to retrieve.                                                                                                                                                                                                                                                                             | {agent_id}                                                                                                                                                                                                                                                                                               |
+| `state`                                                                                                                                                                                                                                                                                                  | [*operations.State](../../models/operations/state.md)                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                       | Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.<br/> |                                                                                                                                                                                                                                                                                                          |
+| `opts`                                                                                                                                                                                                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                                                                                       | The options for this request.                                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                          |
 
 ### Response
 
@@ -190,7 +197,7 @@ func main() {
 
 ## Update
 
-Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+Update an agent. Draft saves use the working draft, or the published definition if no draft exists. Publishing uses the published definition, or the draft of a never-published agent, and replaces the working draft with the result. Omitted fields are kept from the selected version. Returns the saved definition.
 
 
 ### Example Usage
@@ -349,6 +356,63 @@ func main() {
 ### Response
 
 **[*operations.PlatformAgentsGetSchemasResponse](../../models/operations/platformagentsgetschemasresponse.md), error**
+
+### Errors
+
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| apierrors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 429         | application/problem+json             |
+| apierrors.PlatformProblemDetailError | 500, 503                             | application/problem+json             |
+| apierrors.APIError                   | 4XX, 5XX                             | \*/\*                                |
+
+## ListRuns
+
+List the authenticated user's persisted runs of an agent, newest first. Each result holds run metadata only
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="platform-agents-list-runs" method="get" path="/api/agents/{agent_id}/runs" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	apiclientgo "github.com/gleanwork/api-client-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := apiclientgo.New(
+        apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
+    )
+
+    res, err := s.Agents.ListRuns(ctx, "{agent_id}", apiclientgo.Pointer[int64](50), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PlatformListAgentRunsResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                          | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        | Example                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                                              | :heavy_check_mark:                                                                                                 | The context to use for the request.                                                                                |                                                                                                                    |
+| `agentID`                                                                                                          | `string`                                                                                                           | :heavy_check_mark:                                                                                                 | ID of the agent whose runs should be listed.                                                                       | {agent_id}                                                                                                         |
+| `pageSize`                                                                                                         | `*int64`                                                                                                           | :heavy_minus_sign:                                                                                                 | Maximum number of runs to return. Defaults to 50. Maximum is 100.                                                  |                                                                                                                    |
+| `cursor`                                                                                                           | `*string`                                                                                                          | :heavy_minus_sign:                                                                                                 | Opaque pagination cursor from a previous response. Send it with the same agent_id that the previous request used.<br/> |                                                                                                                    |
+| `opts`                                                                                                             | [][operations.Option](../../models/operations/option.md)                                                           | :heavy_minus_sign:                                                                                                 | The options for this request.                                                                                      |                                                                                                                    |
+
+### Response
+
+**[*operations.PlatformAgentsListRunsResponse](../../models/operations/platformagentslistrunsresponse.md), error**
 
 ### Errors
 
@@ -608,6 +672,238 @@ func main() {
 | apierrors.PlatformProblemDetailError   | 400, 401, 403, 404, 408, 409, 413, 429 | application/problem+json               |
 | apierrors.PlatformProblemDetailError   | 500, 503                               | application/problem+json               |
 | apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
+
+## ListVersions
+
+List saved versions of an agent, newest first. Requires permission to edit the agent.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="platform-agents-list-versions" method="get" path="/api/agents/{agent_id}/versions" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	apiclientgo "github.com/gleanwork/api-client-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := apiclientgo.New(
+        apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
+    )
+
+    res, err := s.Agents.ListVersions(ctx, "{agent_id}", apiclientgo.Pointer[int64](20), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PlatformAgentVersionsListResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `ctx`                                                                  | [context.Context](https://pkg.go.dev/context#Context)                  | :heavy_check_mark:                                                     | The context to use for the request.                                    |                                                                        |
+| `agentID`                                                              | `string`                                                               | :heavy_check_mark:                                                     | ID of the agent whose versions to list.                                | {agent_id}                                                             |
+| `pageSize`                                                             | `*int64`                                                               | :heavy_minus_sign:                                                     | Maximum number of versions to return. Defaults to 20. Maximum is 50.   |                                                                        |
+| `cursor`                                                               | `*string`                                                              | :heavy_minus_sign:                                                     | Opaque pagination cursor returned as next_cursor by the previous page. |                                                                        |
+| `opts`                                                                 | [][operations.Option](../../models/operations/option.md)               | :heavy_minus_sign:                                                     | The options for this request.                                          |                                                                        |
+
+### Response
+
+**[*operations.PlatformAgentsListVersionsResponse](../../models/operations/platformagentslistversionsresponse.md), error**
+
+### Errors
+
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| apierrors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 429         | application/problem+json             |
+| apierrors.PlatformProblemDetailError | 500, 503                             | application/problem+json             |
+| apierrors.APIError                   | 4XX, 5XX                             | \*/\*                                |
+
+## CreateVersion
+
+Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="platform-agents-create-version" method="post" path="/api/agents/{agent_id}/versions" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	apiclientgo "github.com/gleanwork/api-client-go"
+	"github.com/gleanwork/api-client-go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := apiclientgo.New(
+        apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
+    )
+
+    res, err := s.Agents.CreateVersion(ctx, "{agent_id}", components.PlatformAgentVersionCreateRequest{
+        DisplayName: "Stricter HR policy wording",
+        Agent: components.PlatformAgentCreateRequest{
+            Name: "HR Policy Agent",
+            Instructions: apiclientgo.Pointer("Answer only from the 2026 HR policy handbook."),
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PlatformAgentVersionGetResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                    | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  | Example                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                                        | :heavy_check_mark:                                                                                           | The context to use for the request.                                                                          |                                                                                                              |
+| `agentID`                                                                                                    | `string`                                                                                                     | :heavy_check_mark:                                                                                           | ID of the agent to save a version of.                                                                        | {agent_id}                                                                                                   |
+| `platformAgentVersionCreateRequest`                                                                          | [components.PlatformAgentVersionCreateRequest](../../models/components/platformagentversioncreaterequest.md) | :heavy_check_mark:                                                                                           | N/A                                                                                                          |                                                                                                              |
+| `opts`                                                                                                       | [][operations.Option](../../models/operations/option.md)                                                     | :heavy_minus_sign:                                                                                           | The options for this request.                                                                                |                                                                                                              |
+
+### Response
+
+**[*operations.PlatformAgentsCreateVersionResponse](../../models/operations/platformagentscreateversionresponse.md), error**
+
+### Errors
+
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| apierrors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 413, 429    | application/problem+json             |
+| apierrors.PlatformProblemDetailError | 500, 503                             | application/problem+json             |
+| apierrors.APIError                   | 4XX, 5XX                             | \*/\*                                |
+
+## GetVersion
+
+Retrieve a saved version of an agent, including the complete agent it saved.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="platform-agents-get-version" method="get" path="/api/agents/{agent_id}/versions/{version_id}" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	apiclientgo "github.com/gleanwork/api-client-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := apiclientgo.New(
+        apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
+    )
+
+    res, err := s.Agents.GetVersion(ctx, "{agent_id}", "{version_id}")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PlatformAgentVersionGetResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                       | Type                                                                            | Required                                                                        | Description                                                                     | Example                                                                         |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `ctx`                                                                           | [context.Context](https://pkg.go.dev/context#Context)                           | :heavy_check_mark:                                                              | The context to use for the request.                                             |                                                                                 |
+| `agentID`                                                                       | `string`                                                                        | :heavy_check_mark:                                                              | ID of the agent.                                                                | {agent_id}                                                                      |
+| `versionID`                                                                     | `string`                                                                        | :heavy_check_mark:                                                              | Opaque ID of the agent version to retrieve, as returned by List agent versions. | {version_id}                                                                    |
+| `opts`                                                                          | [][operations.Option](../../models/operations/option.md)                        | :heavy_minus_sign:                                                              | The options for this request.                                                   |                                                                                 |
+
+### Response
+
+**[*operations.PlatformAgentsGetVersionResponse](../../models/operations/platformagentsgetversionresponse.md), error**
+
+### Errors
+
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| apierrors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 429         | application/problem+json             |
+| apierrors.PlatformProblemDetailError | 500, 503                             | application/problem+json             |
+| apierrors.APIError                   | 4XX, 5XX                             | \*/\*                                |
+
+## DeleteVersion
+
+Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the agent.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="platform-agents-delete-version" method="delete" path="/api/agents/{agent_id}/versions/{version_id}" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	apiclientgo "github.com/gleanwork/api-client-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := apiclientgo.New(
+        apiclientgo.WithSecurity(os.Getenv("GLEAN_API_TOKEN")),
+    )
+
+    res, err := s.Agents.DeleteVersion(ctx, "{agent_id}", "{version_id}")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                     | Type                                                                          | Required                                                                      | Description                                                                   | Example                                                                       |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `ctx`                                                                         | [context.Context](https://pkg.go.dev/context#Context)                         | :heavy_check_mark:                                                            | The context to use for the request.                                           |                                                                               |
+| `agentID`                                                                     | `string`                                                                      | :heavy_check_mark:                                                            | ID of the agent.                                                              | {agent_id}                                                                    |
+| `versionID`                                                                   | `string`                                                                      | :heavy_check_mark:                                                            | Opaque ID of the agent version to delete, as returned by List agent versions. | {version_id}                                                                  |
+| `opts`                                                                        | [][operations.Option](../../models/operations/option.md)                      | :heavy_minus_sign:                                                            | The options for this request.                                                 |                                                                               |
+
+### Response
+
+**[*operations.PlatformAgentsDeleteVersionResponse](../../models/operations/platformagentsdeleteversionresponse.md), error**
+
+### Errors
+
+| Error Type                           | Status Code                          | Content Type                         |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| apierrors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 429         | application/problem+json             |
+| apierrors.PlatformProblemDetailError | 500, 503                             | application/problem+json             |
+| apierrors.APIError                   | 4XX, 5XX                             | \*/\*                                |
 
 ## CreateRunStream
 

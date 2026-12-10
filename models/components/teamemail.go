@@ -6,12 +6,46 @@ import (
 	"github.com/gleanwork/api-client-go/internal/utils"
 )
 
-// TeamEmail - Information about a team's email
+type TeamEmailType string
+
+const (
+	TeamEmailTypePrimary   TeamEmailType = "PRIMARY"
+	TeamEmailTypeSecondary TeamEmailType = "SECONDARY"
+	TeamEmailTypeOncall    TeamEmailType = "ONCALL"
+	TeamEmailTypeOther     TeamEmailType = "OTHER"
+)
+
+func (e TeamEmailType) ToPointer() *TeamEmailType {
+	return &e
+}
+
+// TeamEmailTypeValues returns every known TeamEmailType value in schema order.
+func TeamEmailTypeValues() []TeamEmailType {
+	return []TeamEmailType{
+		TeamEmailTypePrimary,
+		TeamEmailTypeSecondary,
+		TeamEmailTypeOncall,
+		TeamEmailTypeOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *TeamEmailType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "PRIMARY", "SECONDARY", "ONCALL", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
 type TeamEmail struct {
 	// An email address
-	Email string `json:"email"`
-	// An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-	Type *string `default:"OTHER" json:"type"`
+	Email *string        `json:"email,omitempty"`
+	Type  *TeamEmailType `default:"OTHER" json:"type"`
+	// true iff the email was manually added by a user from within Glean (aka not from the original data source)
+	IsUserGenerated *bool `json:"isUserGenerated,omitempty"`
 }
 
 func (t TeamEmail) MarshalJSON() ([]byte, error) {
@@ -25,16 +59,23 @@ func (t *TeamEmail) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (t *TeamEmail) GetEmail() string {
+func (t *TeamEmail) GetEmail() *string {
 	if t == nil {
-		return ""
+		return nil
 	}
 	return t.Email
 }
 
-func (t *TeamEmail) GetType() *string {
+func (t *TeamEmail) GetType() *TeamEmailType {
 	if t == nil {
 		return nil
 	}
 	return t.Type
+}
+
+func (t *TeamEmail) GetIsUserGenerated() *bool {
+	if t == nil {
+		return nil
+	}
+	return t.IsUserGenerated
 }

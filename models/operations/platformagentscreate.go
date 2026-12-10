@@ -8,7 +8,7 @@ import (
 
 type PlatformAgentsCreateResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// Agent created and published.
+	// Agent created.
 	PlatformAgentGetResponse *components.PlatformAgentGetResponse
 }
 

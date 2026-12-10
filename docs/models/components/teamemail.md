@@ -1,11 +1,10 @@
 # TeamEmail
 
-Information about a team's email
-
 
 ## Fields
 
-| Field                                                | Type                                                 | Required                                             | Description                                          |
-| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| `Email`                                              | `string`                                             | :heavy_check_mark:                                   | An email address                                     |
-| `Type`                                               | `*string`                                            | :heavy_minus_sign:                                   | An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER` |
+| Field                                                                                                     | Type                                                                                                      | Required                                                                                                  | Description                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `Email`                                                                                                   | `*string`                                                                                                 | :heavy_minus_sign:                                                                                        | An email address                                                                                          |
+| `Type`                                                                                                    | [*components.TeamEmailType](../../models/components/teamemailtype.md)                                     | :heavy_minus_sign:                                                                                        | N/A                                                                                                       |
+| `IsUserGenerated`                                                                                         | `*bool`                                                                                                   | :heavy_minus_sign:                                                                                        | true iff the email was manually added by a user from within Glean (aka not from the original data source) |
