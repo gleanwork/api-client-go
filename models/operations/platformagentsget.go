@@ -3,12 +3,64 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
+	"github.com/gleanwork/api-client-go/internal/utils"
 	"github.com/gleanwork/api-client-go/models/components"
 )
+
+// State - Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+type State string
+
+const (
+	StatePublished State = "PUBLISHED"
+	StateDraft     State = "DRAFT"
+)
+
+func (e State) ToPointer() *State {
+	return &e
+}
+
+// StateValues returns every known State value in schema order.
+func StateValues() []State {
+	return []State{
+		StatePublished,
+		StateDraft,
+	}
+}
+func (e *State) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "PUBLISHED":
+		fallthrough
+	case "DRAFT":
+		*e = State(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for State: %v", v)
+	}
+}
 
 type PlatformAgentsGetRequest struct {
 	// ID of the agent to retrieve.
 	AgentID string `pathParam:"style=simple,explode=false,name=agent_id"`
+	// Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+	//
+	State *State `default:"PUBLISHED" queryParam:"style=form,explode=true,name=state"`
+}
+
+func (p PlatformAgentsGetRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlatformAgentsGetRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (p *PlatformAgentsGetRequest) GetAgentID() string {
@@ -16,6 +68,13 @@ func (p *PlatformAgentsGetRequest) GetAgentID() string {
 		return ""
 	}
 	return p.AgentID
+}
+
+func (p *PlatformAgentsGetRequest) GetState() *State {
+	if p == nil {
+		return nil
+	}
+	return p.State
 }
 
 type PlatformAgentsGetResponse struct {

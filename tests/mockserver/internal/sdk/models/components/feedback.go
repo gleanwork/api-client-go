@@ -26,6 +26,7 @@ const (
 	FeedbackCategorySummary      FeedbackCategory = "SUMMARY"
 	FeedbackCategoryGeneral      FeedbackCategory = "GENERAL"
 	FeedbackCategoryPrism        FeedbackCategory = "PRISM"
+	FeedbackCategoryGerald       FeedbackCategory = "GERALD"
 	FeedbackCategoryPrompts      FeedbackCategory = "PROMPTS"
 )
 
@@ -63,6 +64,8 @@ func (e *FeedbackCategory) UnmarshalJSON(data []byte) error {
 	case "GENERAL":
 		fallthrough
 	case "PRISM":
+		fallthrough
+	case "GERALD":
 		fallthrough
 	case "PROMPTS":
 		*e = FeedbackCategory(v)

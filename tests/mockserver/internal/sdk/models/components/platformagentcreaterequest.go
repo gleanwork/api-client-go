@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"mockserver/internal/sdk/utils"
+)
+
 // PlatformAgentCreateRequest - Complete agent definition.
 type PlatformAgentCreateRequest struct {
 	// Human-readable name.
@@ -34,6 +38,20 @@ type PlatformAgentCreateRequest struct {
 	Subagents []PlatformSubagent `json:"subagents,omitempty"`
 	// How the agent is invoked. Applies to top-level agents only.
 	Trigger *PlatformAgentTrigger `json:"trigger,omitempty"`
+	// Whether to save the agent as an unpublished draft instead of publishing it.
+	//
+	Draft *bool `default:"false" json:"draft"`
+}
+
+func (p PlatformAgentCreateRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlatformAgentCreateRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, []string{"name"}); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (o *PlatformAgentCreateRequest) GetName() string {
@@ -125,4 +143,11 @@ func (o *PlatformAgentCreateRequest) GetTrigger() *PlatformAgentTrigger {
 		return nil
 	}
 	return o.Trigger
+}
+
+func (o *PlatformAgentCreateRequest) GetDraft() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.Draft
 }

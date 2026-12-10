@@ -1,0 +1,9 @@
+# PlatformAgentsCreateVersionResponse
+
+
+## Fields
+
+| Field                                                                                                     | Type                                                                                                      | Required                                                                                                  | Description                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                        | :heavy_check_mark:                                                                                        | N/A                                                                                                       |
+| `PlatformAgentVersionGetResponse`                                                                         | [*components.PlatformAgentVersionGetResponse](../../models/components/platformagentversiongetresponse.md) | :heavy_minus_sign:                                                                                        | Agent version created.                                                                                    |

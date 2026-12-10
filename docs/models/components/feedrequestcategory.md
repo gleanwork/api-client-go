@@ -58,6 +58,7 @@ value := components.FeedRequestCategoryDocumentSuggestion
 | `FeedRequestCategoryProjectFocusBlock`            | PROJECT_FOCUS_BLOCK                               |
 | `FeedRequestCategoryProjectNextStep`              | PROJECT_NEXT_STEP                                 |
 | `FeedRequestCategoryDemoCard`                     | DEMO_CARD                                         |
+| `FeedRequestCategoryLookback`                     | LOOKBACK                                          |
 | `FeedRequestCategoryPersonalAgentNux`             | PERSONAL_AGENT_NUX                                |
 | `FeedRequestCategoryResolveMeetingConflict`       | RESOLVE_MEETING_CONFLICT                          |
 | `FeedRequestCategoryFindingMeetingRoom`           | FINDING_MEETING_ROOM                              |

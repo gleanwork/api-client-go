@@ -53,6 +53,7 @@ const (
 	FeedRequestCategoryProjectFocusBlock            FeedRequestCategory = "PROJECT_FOCUS_BLOCK"
 	FeedRequestCategoryProjectNextStep              FeedRequestCategory = "PROJECT_NEXT_STEP"
 	FeedRequestCategoryDemoCard                     FeedRequestCategory = "DEMO_CARD"
+	FeedRequestCategoryLookback                     FeedRequestCategory = "LOOKBACK"
 	FeedRequestCategoryPersonalAgentNux             FeedRequestCategory = "PERSONAL_AGENT_NUX"
 	FeedRequestCategoryResolveMeetingConflict       FeedRequestCategory = "RESOLVE_MEETING_CONFLICT"
 	FeedRequestCategoryFindingMeetingRoom           FeedRequestCategory = "FINDING_MEETING_ROOM"
@@ -121,6 +122,7 @@ func FeedRequestCategoryValues() []FeedRequestCategory {
 		FeedRequestCategoryProjectFocusBlock,
 		FeedRequestCategoryProjectNextStep,
 		FeedRequestCategoryDemoCard,
+		FeedRequestCategoryLookback,
 		FeedRequestCategoryPersonalAgentNux,
 		FeedRequestCategoryResolveMeetingConflict,
 		FeedRequestCategoryFindingMeetingRoom,
@@ -230,6 +232,8 @@ func (e *FeedRequestCategory) UnmarshalJSON(data []byte) error {
 	case "PROJECT_NEXT_STEP":
 		fallthrough
 	case "DEMO_CARD":
+		fallthrough
+	case "LOOKBACK":
 		fallthrough
 	case "PERSONAL_AGENT_NUX":
 		fallthrough

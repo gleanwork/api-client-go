@@ -1,0 +1,9 @@
+# PlatformAgentsListRunsResponse
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                            | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                    | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
+| `PlatformListAgentRunsResponse`                                                                       | [*components.PlatformListAgentRunsResponse](../../models/components/platformlistagentrunsresponse.md) | :heavy_minus_sign:                                                                                    | Successful response.                                                                                  |

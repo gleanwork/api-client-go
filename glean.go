@@ -2,7 +2,7 @@
 
 package apiclientgo
 
-// Generated from OpenAPI doc version 0.9.0 and generator version 2.969.4
+// Generated from OpenAPI doc version 0.9.0 and generator version 2.970.2
 
 import (
 	"context"
@@ -167,11 +167,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Glean {
 	sdk := &Glean{
-		SDKVersion: "0.18.2",
+		SDKVersion: "0.19.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.18.2 2.969.4 0.9.0 github.com/gleanwork/api-client-go",
-			SDKVersion:        "0.18.2",
-			GenVersion:        "2.969.4",
+			UserAgent:         "speakeasy-sdk/go 0.19.0 2.970.2 0.9.0 github.com/gleanwork/api-client-go",
+			SDKVersion:        "0.19.0",
+			GenVersion:        "2.970.2",
 			OpenAPIDocVersion: "0.9.0",
 			ServerList:        ServerList,
 			ServerVariables: []map[string]string{

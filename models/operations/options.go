@@ -28,6 +28,7 @@ const (
 	AcceptHeaderEnumWildcardRootWildcard       AcceptHeaderEnum = "*/*"
 	AcceptHeaderEnumImageWildcard              AcceptHeaderEnum = "image/*"
 	AcceptHeaderEnumTextPlain                  AcceptHeaderEnum = "text/plain"
+	AcceptHeaderEnumApplicationXNdjson         AcceptHeaderEnum = "application/x-ndjson"
 	AcceptHeaderEnumImageJpeg                  AcceptHeaderEnum = "image/jpeg"
 	AcceptHeaderEnumImagePng                   AcceptHeaderEnum = "image/png"
 	AcceptHeaderEnumTextCsv                    AcceptHeaderEnum = "text/csv"
