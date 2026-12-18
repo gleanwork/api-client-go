@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9d90eb9e-33f8-4170-8944-988f4000aad0
 management:
-  docChecksum: a464dbc1f68d74140ba82beaf94e37a8
+  docChecksum: a8449f596ca1261afddc3a71ae446647
   docVersion: 0.9.0
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.19.2
-  configChecksum: 40f03f5b0a89d36421b377a085b32042
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 0.19.3
+  configChecksum: f98eceb35f955fb588edd9939ca65a36
   repoURL: https://github.com/gleanwork/api-client-go.git
   installationURL: https://github.com/gleanwork/api-client-go
 persistentEdits:
-  generation_id: cc0a79fe-92e7-4aef-b432-76b17d02a058
-  pristine_commit_hash: 4f775de18f289419e22939b263f20353591c9781
-  pristine_tree_hash: cb55c1374b7c29c56b75766da3968166d936af6d
+  generation_id: e40e8ee0-2555-423c-abef-ed4e8d784947
+  pristine_commit_hash: 3334ef7121d78defbad64c11388fac5ca79a0e23
+  pristine_tree_hash: 709689eeefe12a98ffb82eec20f8609b0115ac4b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -5597,8 +5597,8 @@ trackedFiles:
     pristine_git_object: a3cb3e5448f3fdcfad77ed2a4ba47ae848d5cd5d
   glean.go:
     id: f5ed099b8e85
-    last_write_checksum: sha1:59c01bcbb6fe62a3e6af528b2abe95259df5cdb8
-    pristine_git_object: 8be5f7a560b9d81deb598407a1c0977e2bae4f1e
+    last_write_checksum: sha1:5520adc37d33c7b58999e020f9a2a01df2de8e21
+    pristine_git_object: 44bf5667152a9636fe0dd67c92afd8bb8c4be733
   go.mod:
     id: c47645c391ad
     last_write_checksum: sha1:b3c76c4c50472a60a8c74834bce9770edcc84fb1
@@ -9673,8 +9673,8 @@ trackedFiles:
     pristine_git_object: 6d9cbca42012c2760de3ecaf4f569c53d32197da
   tests/messages_test.go:
     id: 3433c956b7a3
-    last_write_checksum: sha1:0e70d5a95dcfffb2d01931c47eae827d7c95129a
-    pristine_git_object: bc499ec73cc495c1502d01361347ce76a0fe5f18
+    last_write_checksum: sha1:352ecfa3a01795bbe7fad9b0202c4ccaa02448c3
+    pristine_git_object: 64ef64fe1c0ccbc223987d87ddddf3d6e2de7799
   tests/mockserver/.gitignore:
     id: 7705eb663274
     last_write_checksum: sha1:228e1b05712a973948fd771323a2140a3b355ff4
@@ -14333,8 +14333,8 @@ trackedFiles:
     pristine_git_object: c529bd5691588e889a10e46bb1cd477a80cb3703
   tests/summarize_test.go:
     id: 1b63b0a16e69
-    last_write_checksum: sha1:b578881a7167539acb2c40777fa41d781d2655a8
-    pristine_git_object: 35f75fc5f55e1909f59743aabe9b88b25861b9be
+    last_write_checksum: sha1:1ee326a69be155dde0572bd9a291c217c10a8467
+    pristine_git_object: a4bc656a62b6499de9c23b689d10bab44e366abe
   tests/testclient.go:
     id: 78d36c6e169c
     last_write_checksum: sha1:507c44e437934fbff8d295201c1327e18bd00df8
@@ -16507,11 +16507,6 @@ generatedTests:
   downloadguardrailsviolationsexport: "2026-12-10T21:59:32Z"
   platform-admin-usage-pools-get: "2026-12-18T18:10:12Z"
   platform-admin-usage-pools-update: "2026-12-18T18:10:12Z"
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Glean.Chat.Create()`:  `response.Output[].Content[].StructuredOutput` **Changed** (Breaking ⚠️)
-  * `Glean.Chat.Resume()`:  `response.[].union(RESPONSE_COMPLETED).Data.Response.Output[].Content[].StructuredOutput` **Changed** (Breaking ⚠️)
-  * `Glean.Chat.CreateStream()`:  `response.[].union(RESPONSE_COMPLETED).Data.Response.Output[].Content[].StructuredOutput` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
