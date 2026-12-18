@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9d90eb9e-33f8-4170-8944-988f4000aad0
 management:
-  docChecksum: 28d0dd64483dc9e13cd233dc290a65b4
+  docChecksum: a464dbc1f68d74140ba82beaf94e37a8
   docVersion: 0.9.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.19.1
-  configChecksum: 839ce0b9eff929f4076906ef33a621fb
+  releaseVersion: 0.19.2
+  configChecksum: 40f03f5b0a89d36421b377a085b32042
   repoURL: https://github.com/gleanwork/api-client-go.git
   installationURL: https://github.com/gleanwork/api-client-go
 persistentEdits:
-  generation_id: 4280be6d-9e1b-4396-b76d-f380bc71b79b
-  pristine_commit_hash: 863bebaa0d88069d3b831a8d12f2bf514d0e4bde
-  pristine_tree_hash: cca98486471bf18d8bfab2a6e0d382774b958bfc
+  generation_id: cc0a79fe-92e7-4aef-b432-76b17d02a058
+  pristine_commit_hash: 4f775de18f289419e22939b263f20353591c9781
+  pristine_tree_hash: cb55c1374b7c29c56b75766da3968166d936af6d
 features:
   go:
     acceptHeaders: 2.81.2
@@ -2461,8 +2461,8 @@ trackedFiles:
     pristine_git_object: 33fa46bceab6eba07b946cda7b5f4558bb23c7c2
   docs/models/components/platformchatoutputtextcontent.md:
     id: 41ecc87e478f
-    last_write_checksum: sha1:9e3bbc5d98e265b5116cc3f3acc59ee578f3a005
-    pristine_git_object: 4ff951de394ec9769b3c7dfa0f9b3d1080fa3620
+    last_write_checksum: sha1:709650511b93fe6fb987ce3688236faf6073cf4f
+    pristine_git_object: a51891428ee77e2175e4c0858b211fada28cc964
   docs/models/components/platformchatoutputtextcontenttype.md:
     id: 12dc2e11fdf6
     last_write_checksum: sha1:c88f6b705823a0493f4b5946fd9e8a144f2afc98
@@ -3551,10 +3551,6 @@ trackedFiles:
     id: 6f79f182392b
     last_write_checksum: sha1:8735edc61426456a59165d84deb63005859da9e6
     pristine_git_object: 60da51a750b46810d1ebd29c58d53449c011181c
-  docs/models/components/structuredoutput.md:
-    id: ca8639e22ee5
-    last_write_checksum: sha1:5c2bb54997898fed60450c71ba6000b8a2923ccf
-    pristine_git_object: e0e9b12acd465e9075073ddbfbc604d539d7c4b2
   docs/models/components/structuredresult.md:
     id: e48e5e4cdd13
     last_write_checksum: sha1:55763c7e2e012a891f3ac5fa580298abc1a28a29
@@ -5601,8 +5597,8 @@ trackedFiles:
     pristine_git_object: a3cb3e5448f3fdcfad77ed2a4ba47ae848d5cd5d
   glean.go:
     id: f5ed099b8e85
-    last_write_checksum: sha1:347a8ba9bf7605181d30cba7aec49d382a550bb6
-    pristine_git_object: 5ae008001981c4a008ba2234660ec0bf9756f40c
+    last_write_checksum: sha1:59c01bcbb6fe62a3e6af528b2abe95259df5cdb8
+    pristine_git_object: 8be5f7a560b9d81deb598407a1c0977e2bae4f1e
   go.mod:
     id: c47645c391ad
     last_write_checksum: sha1:b3c76c4c50472a60a8c74834bce9770edcc84fb1
@@ -7485,8 +7481,8 @@ trackedFiles:
     pristine_git_object: 11350ad7f4668463a616c535859b049a01263d8a
   models/components/platformchatoutputtextcontent.go:
     id: e6c4b8aa2653
-    last_write_checksum: sha1:dfc5e3d7e4c19822bbd8b7fe5fd73c48619b5304
-    pristine_git_object: 8fa0f3379e7ddbf1f4aa554673f0bd172d24d342
+    last_write_checksum: sha1:fcbf1e9dd57413cad8914395cdf8eaa87da52441
+    pristine_git_object: 317c5ef3bcccf6bf4197f3794eb61d01b4ba8ff8
   models/components/platformchatpersonsource.go:
     id: 38616021af6a
     last_write_checksum: sha1:6ad0595da01b646deeaf9229b81a7ead489df9bb
@@ -9677,8 +9673,8 @@ trackedFiles:
     pristine_git_object: 6d9cbca42012c2760de3ecaf4f569c53d32197da
   tests/messages_test.go:
     id: 3433c956b7a3
-    last_write_checksum: sha1:352ecfa3a01795bbe7fad9b0202c4ccaa02448c3
-    pristine_git_object: 64ef64fe1c0ccbc223987d87ddddf3d6e2de7799
+    last_write_checksum: sha1:0e70d5a95dcfffb2d01931c47eae827d7c95129a
+    pristine_git_object: bc499ec73cc495c1502d01361347ce76a0fe5f18
   tests/mockserver/.gitignore:
     id: 7705eb663274
     last_write_checksum: sha1:228e1b05712a973948fd771323a2140a3b355ff4
@@ -12177,8 +12173,8 @@ trackedFiles:
     pristine_git_object: e8c6012073e865db79260a12e8b831b0bdc61be0
   tests/mockserver/internal/sdk/models/components/platformchatoutputtextcontent.go:
     id: b5d5f31f9886
-    last_write_checksum: sha1:e21c35fc5e80352217c0dc414382aa251bbb6489
-    pristine_git_object: 1d5c931bd8104c06dd60d3625cf46c4d8022c180
+    last_write_checksum: sha1:b98260906227dd4401a117399d5e04bb02da335a
+    pristine_git_object: fdbe5db82d0a1cd7413f62169cebfae2910bc70d
   tests/mockserver/internal/sdk/models/components/platformchatpersonsource.go:
     id: b44852860bd9
     last_write_checksum: sha1:ae83c0e9521f08d5818d9aa5cff33ca7233239a7
@@ -14337,8 +14333,8 @@ trackedFiles:
     pristine_git_object: c529bd5691588e889a10e46bb1cd477a80cb3703
   tests/summarize_test.go:
     id: 1b63b0a16e69
-    last_write_checksum: sha1:6da9f736fef20def1b16946fe93d02a1c5cb94ec
-    pristine_git_object: 4bfe1645d67bb70c7dc680bf793b2c4d9ae38d2f
+    last_write_checksum: sha1:b578881a7167539acb2c40777fa41d781d2655a8
+    pristine_git_object: 35f75fc5f55e1909f59743aabe9b88b25861b9be
   tests/testclient.go:
     id: 78d36c6e169c
     last_write_checksum: sha1:507c44e437934fbff8d295201c1327e18bd00df8
@@ -16511,7 +16507,11 @@ generatedTests:
   downloadguardrailsviolationsexport: "2026-12-10T21:59:32Z"
   platform-admin-usage-pools-get: "2026-12-18T18:10:12Z"
   platform-admin-usage-pools-update: "2026-12-18T18:10:12Z"
-releaseNotes: "## Go SDK Changes:\n* `Glean.Client.Agents.Create()`:  `response.Workflow.WebhookUrl` **Removed** (Breaking ⚠️)\n* `Glean.Client.Agents.Retrieve()`:  `error` **Changed** (Breaking ⚠️)\n* `Glean.Client.Agents.RetrieveSchemas()`:  `error` **Changed** (Breaking ⚠️)\n* `Glean.Client.Agents.Import()`:  `response.WorkflowResult.Workflow.WebhookUrl` **Removed** (Breaking ⚠️)\n* `Glean.Client.Agents.RunStream()`:  `error` **Changed** (Breaking ⚠️)\n* `Glean.Client.Search.RetrieveFeed()`:  `response.Results[].PrimaryEntry.Workflow.Workflow.WebhookUrl` **Removed** (Breaking ⚠️)\n* `Glean.Skills.Sync()`:  `error.Code` **Changed**\n* `Glean.Skills.PreviewSourceStream()`: \n  *  `response.[].union(ERROR).Data.Error.Code` **Changed**\n  *  `error.Code` **Changed**\n* `Glean.Agents.Search()`:  `error.Code` **Changed**\n* `Glean.Agents.Get()`:  `error.Code` **Changed**\n* `Glean.Agents.Update()`:  `error.Code` **Changed**\n* `Glean.Agents.Delete()`:  `error.Code` **Changed**\n* `Glean.Agents.GetSchemas()`:  `error.Code` **Changed**\n* `Glean.Agents.ListRuns()`:  `error.Code` **Changed**\n* `Glean.Agents.CreateRun()`:  `error.Code` **Changed**\n* `Glean.Search.Query()`:  `error.Code` **Changed**\n* `Glean.Agents.CancelRun()`:  `error.Code` **Changed**\n* `Glean.Agents.RespondToRun()`:  `error.Code` **Changed**\n* `Glean.Agents.ListVersions()`:  `error.Code` **Changed**\n* `Glean.Agents.CreateVersion()`:  `error.Code` **Changed**\n* `Glean.Agents.GetVersion()`:  `error.Code` **Changed**\n* `Glean.Agents.DeleteVersion()`:  `error.Code` **Changed**\n* `Glean.Agents.CreateRunStream()`: \n  *  `response.[].union(run.failed).Data.Error.Code` **Changed**\n  *  `error.Code` **Changed**\n* `Glean.Chat.Create()`: \n  *  `request.Request.Text` **Added**\n  *  `response.Output[].Content[].StructuredOutput` **Added**\n  *  `error.Code` **Changed**\n* `Glean.Chat.Update()`:  `error.Code` **Changed**\n* `Glean.Chat.Resume()`: \n  *  `response.[].union(RESPONSE_COMPLETED).Data.Response.Output[].Content[].StructuredOutput` **Added**\n  *  `error.Code` **Changed**\n* `Glean.Chat.Cancel()`:  `error.Code` **Changed**\n* `Glean.Chat.CreateStream()`: \n  *  `request.Request.Text` **Added**\n  *  `response.[].union(RESPONSE_FAILED).Data.Response.Output[].Content[].StructuredOutput` **Added**\n  *  `error.Code` **Changed**\n* `Glean.Models.List()`: \n  *  `response.Results[].Endpoints.Chat.StructuredOutput` **Added**\n  *  `error.Code` **Changed**\n* `Glean.Skills.Create()`:  `error.Code` **Changed**\n* `Glean.Skills.List()`:  `error.Code` **Changed**\n* `Glean.Skills.Import()`:  `error.Code` **Changed**\n* `Glean.Skills.Validate()`:  `error.Code` **Changed**\n* `Glean.Skills.PreviewSource()`:  `error.Code` **Changed**\n* `Glean.Skills.Update()`:  `error.Code` **Changed**\n* `Glean.Skills.Delete()`:  `error.Code` **Changed**\n* `Glean.Skills.Retrieve()`:  `error.Code` **Changed**\n* `Glean.Skills.RetrieveContent()`:  `error.Code` **Changed**\n* `Glean.Admin.Usage.UpdatePools()`: **Added**\n* `Glean.Skills.CreateVersion()`:  `error.Code` **Changed**\n* `Glean.Skills.ListVersions()`:  `error.Code` **Changed**\n* `Glean.Skills.RetrieveVersion()`:  `error.Code` **Changed**\n* `Glean.Agents.Create()`:  `error.Code` **Changed**\n* `Glean.Skills.RetrieveVersionContent()`:  `error.Code` **Changed**\n* `Glean.Agents.GetRun()`:  `error.Code` **Changed**\n* `Glean.Search.ListFilters()`:  `error.Code` **Changed**\n* `Glean.Admin.Oauth.Clients.List()`:  `error.Code` **Changed**\n* `Glean.Admin.Oauth.Clients.Get()`:  `error.Code` **Changed**\n* `Glean.Admin.Idpgroups.List()`:  `error.Code` **Changed**\n* `Glean.Admin.Idpgroups.Get()`:  `error.Code` **Changed**\n* `Glean.Admin.Agents.List()`:  `error.Code` **Changed**\n* `Glean.Departments.List()`:  `error.Code` **Changed**\n* `Glean.Departments.Get()`:  `error.Code` **Changed**\n* `Glean.Anonymousauthtokens.Create()`:  `error.Code` **Changed**\n* `Glean.Users.List()`:  `error.Code` **Changed**\n* `Glean.Users.Get()`:  `error.Code` **Changed**\n* `Glean.Documents.GetByUrl()`:  `error.Code` **Changed**\n* `Glean.Documents.GetById()`:  `error.Code` **Changed**\n* `Glean.Documents.Batch()`:  `error.Code` **Changed**\n* `Glean.Triggers.Create()`:  `error.Code` **Changed**\n* `Glean.Triggers.List()`:  `error.Code` **Changed**\n* `Glean.Triggers.Get()`:  `error.Code` **Changed**\n* `Glean.Triggers.Update()`:  `error.Code` **Changed**\n* `Glean.Triggers.Delete()`:  `error.Code` **Changed**\n* `Glean.Triggers.SearchEvents()`:  `error.Code` **Changed**\n* `Glean.Triggers.ListPresets()`:  `error.Code` **Changed**\n* `Glean.Triggers.GetPreset()`:  `error.Code` **Changed**\n* `Glean.Triggers.ListPresetInputValues()`:  `error.Code` **Changed**\n* `Glean.Triggers.SearchPresetEvents()`:  `error.Code` **Changed**\n* `Glean.Client.Chat.RetrieveApplication()`:  `error.status[404]` **Added**\n* `Glean.Client.Agents.List()`:  `error.status[401]` **Added**\n* `Glean.Client.Agents.Run()`:  `error.status[401]` **Added**\n* `Glean.Client.Documents.RetrievePermissions()`:  `error.status[404]` **Added**\n* `Glean.Client.Documents.Summarize()`:  `error.status[404]` **Added**\n* `Glean.Client.Pins.Update()`:  `error.status[403]` **Added**\n* `Glean.Client.Pins.Retrieve()`:  `error` **Changed**\n* `Glean.Admin.Usage.GetPools()`: **Added**\n* `Glean.Client.Shortcuts.Delete()`:  `error.status[403]` **Added**\n* `Glean.Client.Shortcuts.Update()`:  `error.status[403]` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Glean.Chat.Create()`:  `response.Output[].Content[].StructuredOutput` **Changed** (Breaking ⚠️)
+  * `Glean.Chat.Resume()`:  `response.[].union(RESPONSE_COMPLETED).Data.Response.Output[].Content[].StructuredOutput` **Changed** (Breaking ⚠️)
+  * `Glean.Chat.CreateStream()`:  `response.[].union(RESPONSE_COMPLETED).Data.Response.Output[].Content[].StructuredOutput` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
