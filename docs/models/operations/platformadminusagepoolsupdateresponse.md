@@ -1,0 +1,9 @@
+# PlatformAdminUsagePoolsUpdateResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                              | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `PlatformUsagePoolsResponse`                                                                    | [*components.PlatformUsagePoolsResponse](../../models/components/platformusagepoolsresponse.md) | :heavy_minus_sign:                                                                              | Updated pooled budget settings and capacity.                                                    |

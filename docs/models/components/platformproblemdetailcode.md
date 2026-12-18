@@ -39,8 +39,10 @@ custom := components.PlatformProblemDetailCode("custom_value")
 | `PlatformProblemDetailCodeTokenLimitExceeded`      | token_limit_exceeded                               |
 | `PlatformProblemDetailCodeConflict`                | conflict                                           |
 | `PlatformProblemDetailCodeGone`                    | gone                                               |
+| `PlatformProblemDetailCodePreconditionFailed`      | precondition_failed                                |
 | `PlatformProblemDetailCodeUnprocessableQuery`      | unprocessable_query                                |
 | `PlatformProblemDetailCodeToolsUnauthorized`       | tools_unauthorized                                 |
+| `PlatformProblemDetailCodePreconditionRequired`    | precondition_required                              |
 | `PlatformProblemDetailCodeRateLimitExceeded`       | rate_limit_exceeded                                |
 | `PlatformProblemDetailCodeInternalError`           | internal_error                                     |
 | `PlatformProblemDetailCodeServiceUnavailable`      | service_unavailable                                |

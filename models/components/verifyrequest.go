@@ -7,7 +7,7 @@ import (
 	"fmt"
 )
 
-// VerifyRequestAction - The verification action requested.
+// VerifyRequestAction - The verification action is case-insensitive and defaults to VERIFY when omitted.
 type VerifyRequestAction string
 
 const (
@@ -49,7 +49,7 @@ func (e *VerifyRequestAction) UnmarshalJSON(data []byte) error {
 type VerifyRequest struct {
 	// The document which is verified.
 	DocumentID string `json:"documentId"`
-	// The verification action requested.
+	// The verification action is case-insensitive and defaults to VERIFY when omitted.
 	Action *VerifyRequestAction `json:"action,omitempty"`
 }
 

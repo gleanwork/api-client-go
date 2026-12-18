@@ -25,8 +25,10 @@ const (
 	PlatformProblemDetailCodeTokenLimitExceeded      PlatformProblemDetailCode = "token_limit_exceeded"
 	PlatformProblemDetailCodeConflict                PlatformProblemDetailCode = "conflict"
 	PlatformProblemDetailCodeGone                    PlatformProblemDetailCode = "gone"
+	PlatformProblemDetailCodePreconditionFailed      PlatformProblemDetailCode = "precondition_failed"
 	PlatformProblemDetailCodeUnprocessableQuery      PlatformProblemDetailCode = "unprocessable_query"
 	PlatformProblemDetailCodeToolsUnauthorized       PlatformProblemDetailCode = "tools_unauthorized"
+	PlatformProblemDetailCodePreconditionRequired    PlatformProblemDetailCode = "precondition_required"
 	PlatformProblemDetailCodeRateLimitExceeded       PlatformProblemDetailCode = "rate_limit_exceeded"
 	PlatformProblemDetailCodeInternalError           PlatformProblemDetailCode = "internal_error"
 	PlatformProblemDetailCodeServiceUnavailable      PlatformProblemDetailCode = "service_unavailable"
@@ -58,8 +60,10 @@ func PlatformProblemDetailCodeValues() []PlatformProblemDetailCode {
 		PlatformProblemDetailCodeTokenLimitExceeded,
 		PlatformProblemDetailCodeConflict,
 		PlatformProblemDetailCodeGone,
+		PlatformProblemDetailCodePreconditionFailed,
 		PlatformProblemDetailCodeUnprocessableQuery,
 		PlatformProblemDetailCodeToolsUnauthorized,
+		PlatformProblemDetailCodePreconditionRequired,
 		PlatformProblemDetailCodeRateLimitExceeded,
 		PlatformProblemDetailCodeInternalError,
 		PlatformProblemDetailCodeServiceUnavailable,
@@ -70,7 +74,7 @@ func PlatformProblemDetailCodeValues() []PlatformProblemDetailCode {
 func (e *PlatformProblemDetailCode) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "invalid_request", "missing_required_field", "invalid_parameter", "unsupported_action_target", "invalid_cursor", "expired_cursor", "invalid_filter", "invalid_datasource", "authentication_required", "token_expired", "insufficient_permissions", "spend_limit_exceeded", "resource_not_found", "method_not_allowed", "request_timeout", "request_too_large", "token_limit_exceeded", "conflict", "gone", "unprocessable_query", "tools_unauthorized", "rate_limit_exceeded", "internal_error", "service_unavailable":
+		case "invalid_request", "missing_required_field", "invalid_parameter", "unsupported_action_target", "invalid_cursor", "expired_cursor", "invalid_filter", "invalid_datasource", "authentication_required", "token_expired", "insufficient_permissions", "spend_limit_exceeded", "resource_not_found", "method_not_allowed", "request_timeout", "request_too_large", "token_limit_exceeded", "conflict", "gone", "precondition_failed", "unprocessable_query", "tools_unauthorized", "precondition_required", "rate_limit_exceeded", "internal_error", "service_unavailable":
 			return true
 		}
 	}

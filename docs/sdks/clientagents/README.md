@@ -120,10 +120,9 @@ func main() {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| apierrors.ErrorResponse | 404                     | application/json        |
-| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
 
 ## Update
 
@@ -236,7 +235,7 @@ func main() {
 
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
-| apierrors.ErrorResponse | 404, 422                | application/json        |
+| apierrors.ErrorResponse | 422                     | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## Import
@@ -424,7 +423,7 @@ func main() {
 
 | Error Type                            | Status Code                           | Content Type                          |
 | ------------------------------------- | ------------------------------------- | ------------------------------------- |
-| apierrors.ErrorResponse               | 404, 409                              | application/json                      |
+| apierrors.ErrorResponse               | 409                                   | application/json                      |
 | apierrors.UnauthorizedAgentToolsError | 422                                   | application/json                      |
 | apierrors.APIError                    | 4XX, 5XX                              | \*/\*                                 |
 

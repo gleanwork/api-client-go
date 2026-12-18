@@ -24,7 +24,7 @@ func TestTriggers_PlatformTriggersCreate(t *testing.T) {
 	)
 
 	res, err := s.Triggers.Create(ctx, components.PlatformTriggerCreateRequest{
-		PresetID: "GITHUB_1",
+		PresetID: "github.pull_request.review_requested",
 		Inputs: map[string]any{
 			"repository": "{repository}",
 		},

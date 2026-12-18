@@ -235,6 +235,8 @@ func (s *ClientDocuments) RetrievePermissions(ctx context.Context, getDocPermiss
 		fallthrough
 	case httpRes.StatusCode == 403:
 		fallthrough
+	case httpRes.StatusCode == 404:
+		fallthrough
 	case httpRes.StatusCode == 429:
 		fallthrough
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
@@ -492,7 +494,7 @@ func (s *ClientDocuments) Retrieve(ctx context.Context, locale *string, getDocum
 }
 
 // RetrieveByFacets - Read documents by facets
-// Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`) macthing the given facet conditions.
+// Read documents matching the given facet conditions, including metadata but not the enhanced metadata available through `/documentmetadata`. Reading documents by facets must be enabled for your deployment.
 func (s *ClientDocuments) RetrieveByFacets(ctx context.Context, locale *string, getDocumentsByFacetsRequest *components.GetDocumentsByFacetsRequest, opts ...operations.Option) (*operations.GetdocumentsbyfacetsResponse, error) {
 	request := operations.GetdocumentsbyfacetsRequest{
 		Locale:                      locale,
@@ -922,6 +924,8 @@ func (s *ClientDocuments) Summarize(ctx context.Context, summarizeRequest compon
 	case httpRes.StatusCode == 400:
 		fallthrough
 	case httpRes.StatusCode == 401:
+		fallthrough
+	case httpRes.StatusCode == 404:
 		fallthrough
 	case httpRes.StatusCode == 429:
 		fallthrough
