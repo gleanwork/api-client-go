@@ -167,10 +167,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Glean {
 	sdk := &Glean{
-		SDKVersion: "0.19.1",
+		SDKVersion: "0.19.2",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.19.1 2.973.6 0.9.0 github.com/gleanwork/api-client-go",
-			SDKVersion:        "0.19.1",
+			UserAgent:         "speakeasy-sdk/go 0.19.2 2.973.6 0.9.0 github.com/gleanwork/api-client-go",
+			SDKVersion:        "0.19.2",
 			GenVersion:        "2.973.6",
 			OpenAPIDocVersion: "0.9.0",
 			ServerList:        ServerList,
