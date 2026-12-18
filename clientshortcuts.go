@@ -442,6 +442,8 @@ func (s *ClientShortcuts) Delete(ctx context.Context, deleteShortcutRequest comp
 		fallthrough
 	case httpRes.StatusCode == 401:
 		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
 	case httpRes.StatusCode == 429:
 		fallthrough
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
@@ -1125,6 +1127,8 @@ func (s *ClientShortcuts) Update(ctx context.Context, updateShortcutRequest comp
 	case httpRes.StatusCode == 400:
 		fallthrough
 	case httpRes.StatusCode == 401:
+		fallthrough
+	case httpRes.StatusCode == 403:
 		fallthrough
 	case httpRes.StatusCode == 429:
 		fallthrough

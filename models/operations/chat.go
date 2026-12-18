@@ -38,7 +38,7 @@ func (c *ChatRequest) GetChatRequest() components.ChatRequest {
 
 type ChatResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// OK
+	// OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request returns `text/plain` with one ChatResponse JSON object per line.
 	ChatResponse *components.ChatResponse
 }
 
